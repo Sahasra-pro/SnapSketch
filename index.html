@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SnapSketch turns hand gestures into drawings over your live camera preview."
+    />
+    <title>SnapSketch</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>SnapSketch</h1>
+        <p>Index draws, two fingers select, and a closed fist erases.</p>
+      </header>
+
+      <section class="workspace" aria-label="Live camera drawing view">
+        <div class="panel">
+          <div class="camera-stage">
+            <video id="camera-preview" autoplay muted playsinline></video>
+            <canvas id="drawing-canvas" width="640" height="480" aria-hidden="true">
+              Your browser does not support the drawing overlay.
+            </canvas>
+            <div class="camera-topbar">
+              <button
+                id="maximize-camera"
+                class="camera-action maximize-camera"
+                type="button"
+                aria-label="Expand camera preview"
+                title="Expand camera preview"
+                aria-expanded="false"
+              >
+                <svg
+                  class="maximize-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" />
+                </svg>
+                <svg
+                  class="restore-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                  hidden
+                >
+                  <path d="M8 8V3h13v13h-5M3 8h13v13H3z" />
+                </svg>
+              </button>
+              <button
+                id="camera-toggle"
+                class="camera-action camera-toggle"
+                type="button"
+                aria-label="Start Camera"
+              >
+                Start
+              </button>
+            </div>
+            <div class="preview-tools" role="group" aria-label="Drawing controls">
+              <div class="color-controls" role="group" aria-label="Drawing colors">
+                <button
+                  class="color-swatch"
+                  type="button"
+                  data-color-option="red"
+                  data-color="#e53935"
+                  aria-label="Red"
+                  aria-pressed="false"
+                  style="--swatch-color: #e53935"
+                ></button>
+                <button
+                  class="color-swatch"
+                  type="button"
+                  data-color-option="blue"
+                  data-color="#2457d6"
+                  aria-label="Blue"
+                  aria-pressed="true"
+                  style="--swatch-color: #2457d6"
+                ></button>
+                <button
+                  class="color-swatch"
+                  type="button"
+                  data-color-option="green"
+                  data-color="#2e9d50"
+                  aria-label="Green"
+                  aria-pressed="false"
+                  style="--swatch-color: #2e9d50"
+                ></button>
+                <button
+                  class="color-swatch"
+                  type="button"
+                  data-color-option="yellow"
+                  data-color="#f2c230"
+                  aria-label="Yellow"
+                  aria-pressed="false"
+                  style="--swatch-color: #f2c230"
+                ></button>
+                <button
+                  id="custom-color-button"
+                  class="color-swatch color-swatch--custom"
+                  type="button"
+                  data-color-option="custom"
+                  aria-label="Choose custom color"
+                  aria-pressed="false"
+                  style="--swatch-color: #2457d6"
+                ></button>
+                <input
+                  id="custom-color-picker"
+                  class="visually-hidden"
+                  type="color"
+                  value="#2457d6"
+                  aria-hidden="true"
+                  tabindex="-1"
+                />
+              </div>
+              <div
+                id="brush-size-control"
+                class="brush-size-control"
+                aria-label="Brush size: 6 pixels. Move your index fingertip or use the two-finger selection pose over the vertical slider to adjust; press plus or minus to change by one pixel."
+              >
+                <div
+                  id="brush-size-track"
+                  class="brush-size-track"
+                  role="slider"
+                  aria-label="Brush size"
+                  aria-orientation="vertical"
+                  aria-valuemin="2"
+                  aria-valuemax="20"
+                  aria-valuenow="6"
+                  aria-valuetext="6 pixels"
+                >
+                  <span id="brush-size-thumb" class="brush-size-indicator"></span>
+                </div>
+                <output id="brush-size-value" aria-live="polite">6 px</output>
+              </div>
+            </div>
+            <p id="operation-status" class="operation-status" aria-live="polite">
+              Ready
+            </p>
+            <p id="preview-camera-status" class="preview-camera-status" role="status">
+              Stopped
+            </p>
+            <p id="camera-error" class="camera-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

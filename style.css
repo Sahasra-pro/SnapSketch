@@ -1,0 +1,586 @@
+:root {
+  color-scheme: dark;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  color: #ffffff;
+  background: #09090f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --neon-cyan: #00f0ff;
+  --neon-violet: #9c5cff;
+  --neon-magenta: #ff38d1;
+  --panel: #0d0f1a;
+  --muted: #b7c1d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #09090f;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(0 240 255 / 8%), transparent 42rem),
+    #09090f;
+  color: #fff;
+  text-shadow: 0 0 8px rgb(255 255 255 / 22%), 0 0 18px rgb(0 240 255 / 14%);
+}
+
+body.camera-expanded {
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 3px;
+}
+
+.app {
+  width: min(1280px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) 0 4rem;
+}
+
+.app__header {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.app__header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.1;
+  text-shadow:
+    0 0 8px rgb(255 255 255 / 65%),
+    0 0 22px rgb(0 240 255 / 48%),
+    0 0 38px rgb(156 92 255 / 30%);
+}
+
+.app__header p {
+  margin: 0.55rem 0 0;
+  color: #d7e5f4;
+  font-size: clamp(0.9rem, 1.8vw, 1.08rem);
+  text-shadow: 0 0 10px rgb(0 240 255 / 34%);
+}
+
+@media (max-width: 600px) {
+  .app__header p {
+    font-size: clamp(0.7rem, 3.4vw, 0.82rem);
+    white-space: nowrap;
+  }
+}
+
+.workspace {
+  width: 100%;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(0.55rem, 1.3vw, 1rem);
+  overflow: hidden;
+  border: 1px solid rgb(0 240 255 / 28%);
+  border-radius: 1.2rem;
+  background: linear-gradient(145deg, rgb(17 19 34 / 96%), rgb(9 10 18 / 98%));
+  box-shadow:
+    0 0 28px rgb(0 240 255 / 8%),
+    0 0 40px rgb(156 92 255 / 10%),
+    inset 0 0 22px rgb(156 92 255 / 4%);
+}
+
+.camera-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgb(0 240 255 / 45%);
+  border-radius: 0.9rem;
+  background: #05070d;
+  box-shadow:
+    0 0 22px rgb(0 240 255 / 14%),
+    0 0 34px rgb(156 92 255 / 12%),
+    inset 0 0 18px rgb(0 240 255 / 7%);
+  isolation: isolate;
+}
+
+.camera-stage video,
+.camera-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.82rem;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-stage video {
+  display: block;
+  background: #05070d;
+}
+
+.camera-stage canvas {
+  pointer-events: none;
+}
+
+.camera-stage--expanded {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.camera-stage--expanded video,
+.camera-stage--expanded canvas {
+  border-radius: 0;
+}
+
+.camera-topbar {
+  position: absolute;
+  z-index: 4;
+  top: 0.55rem;
+  right: 3.2rem;
+  left: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.camera-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgb(0 240 255 / 66%);
+  border-radius: 999px;
+  background: rgb(9 12 25 / 82%);
+  box-shadow: 0 0 14px rgb(0 240 255 / 17%);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.76rem;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.maximize-camera {
+  width: 2rem;
+  min-width: 2rem;
+  padding: 0.35rem;
+}
+
+.maximize-camera svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.maximize-camera svg[hidden] {
+  display: none;
+}
+
+.camera-toggle {
+  min-width: 3.5rem;
+}
+
+.camera-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--neon-cyan);
+  background: rgb(14 25 43 / 94%);
+  box-shadow: 0 0 18px rgb(0 240 255 / 38%);
+}
+
+.camera-action:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.preview-tools {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: 0.42rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.38rem;
+  transform: translateY(-50%);
+}
+
+.color-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.color-swatch {
+  width: clamp(1.45rem, 3.2vw, 2rem);
+  height: clamp(1.45rem, 3.2vw, 2rem);
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 72%);
+  border-radius: 50%;
+  background: var(--swatch-color);
+  box-shadow:
+    0 0 7px rgb(255 255 255 / 24%),
+    0 0 12px color-mix(in srgb, var(--swatch-color), transparent 35%);
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    outline-color 140ms ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 10px rgb(255 255 255 / 70%),
+    0 0 20px color-mix(in srgb, var(--swatch-color), transparent 12%);
+}
+
+.color-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 10px #fff,
+    0 0 19px var(--neon-cyan),
+    0 0 28px var(--neon-magenta);
+  transform: scale(1.12);
+}
+
+.color-swatch--custom {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: conic-gradient(
+    #ff3b30,
+    #ffcc00,
+    #34c759,
+    #00c7ff,
+    #2457d6,
+    #af52de,
+    #ff3b30
+  );
+  border-color: rgb(255 255 255 / 88%);
+  color: #fff;
+}
+
+.color-swatch--custom::after {
+  position: absolute;
+  inset: 30%;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  background: var(--selected-color, #2457d6);
+  box-shadow: 0 0 5px rgb(0 0 0 / 65%);
+  content: "";
+}
+
+.brush-size-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  margin-top: 0.2rem;
+  color: #fff;
+  font-size: 0.66rem;
+  text-align: center;
+  text-shadow: 0 0 8px rgb(0 240 255 / 70%);
+  user-select: none;
+}
+
+.brush-size-track {
+  position: relative;
+  width: 1.12rem;
+  height: clamp(4rem, 12vh, 6rem);
+  border: 1px solid rgb(0 240 255 / 62%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(0 240 255 / 24%), rgb(156 92 255 / 23%));
+  box-shadow: 0 0 12px rgb(0 240 255 / 20%);
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.brush-size-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.92rem;
+  height: 0.92rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--neon-violet);
+  box-shadow:
+    0 0 8px #fff,
+    0 0 14px var(--neon-cyan);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.preview-camera-status {
+  position: absolute;
+  z-index: 4;
+  right: auto;
+  bottom: 0.42rem;
+  left: 0.55rem;
+  margin: 0;
+  color: rgb(255 255 255 / 66%);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  text-align: left;
+  text-shadow: 0 0 8px rgb(0 240 255 / 42%);
+  pointer-events: none;
+}
+
+.operation-status {
+  position: absolute;
+  z-index: 4;
+  right: 3.2rem;
+  bottom: 0.42rem;
+  left: 4.5rem;
+  margin: 0;
+  overflow: hidden;
+  color: rgb(255 255 255 / 84%);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgb(0 240 255 / 42%);
+  pointer-events: none;
+}
+
+.camera-error {
+  position: absolute;
+  z-index: 5;
+  right: 3.2rem;
+  bottom: 1.5rem;
+  left: 0.55rem;
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgb(255 100 135 / 65%);
+  border-radius: 0.65rem;
+  background: rgb(73 15 35 / 68%);
+  color: #ffe4ed;
+  font-size: 0.75rem;
+  text-align: center;
+  text-shadow: 0 0 10px rgb(255 100 135 / 35%);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 601px) {
+  .app {
+    width: min(1280px, calc(100vw - 2rem), calc(133.333vh - 250px));
+    padding: clamp(0.65rem, 2vh, 1.5rem) 0 1rem;
+  }
+
+  .app__header {
+    margin-bottom: 0.75rem;
+  }
+
+  .app__header h1 {
+    font-size: clamp(2rem, 6vh, 3rem);
+  }
+
+  .app__header p {
+    font-size: clamp(0.85rem, 1.8vh, 1rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    width: calc(100% - 1rem);
+    padding-top: 1rem;
+  }
+
+  .app__header h1 {
+    font-size: clamp(1.7rem, 10.5vw, 2.5rem);
+  }
+
+  .app__header {
+    margin-bottom: 0.8rem;
+  }
+
+  .panel {
+    padding: 0.4rem;
+    border-radius: 0.9rem;
+  }
+
+  .camera-stage {
+    border-radius: 0.7rem;
+  }
+
+  .camera-stage video,
+  .camera-stage canvas {
+    border-radius: 0.62rem;
+  }
+
+  .camera-topbar {
+    top: 0.38rem;
+    right: 3rem;
+    left: 0.38rem;
+    gap: 0.28rem;
+  }
+
+  .camera-action {
+    min-height: 1.8rem;
+    padding: 0.3rem 0.52rem;
+    font-size: 0.69rem;
+  }
+
+  .maximize-camera {
+    width: 1.8rem;
+    min-width: 1.8rem;
+    padding: 0.3rem;
+  }
+
+  .preview-camera-status {
+    bottom: 0.32rem;
+    font-size: 0.58rem;
+  }
+
+  .operation-status {
+    right: 3rem;
+    bottom: 0.32rem;
+    left: 4.5rem;
+    font-size: 0.56rem;
+  }
+
+  .camera-error {
+    bottom: 1.3rem;
+    font-size: 0.72rem;
+  }
+
+  .preview-tools {
+    right: 0.32rem;
+    gap: 0.3rem;
+  }
+
+  .color-controls {
+    gap: 0.32rem;
+  }
+
+  .color-swatch {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .brush-size-track {
+    height: clamp(2.8rem, 9vh, 4rem);
+  }
+
+  .brush-size-control {
+    font-size: 0.6rem;
+  }
+
+}
+
+@media (max-width: 360px) {
+  .app__header p {
+    white-space: normal;
+  }
+
+  .preview-tools {
+    gap: 0.18rem;
+  }
+
+  .color-controls {
+    gap: 0.18rem;
+  }
+
+  .color-swatch {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-width: 1.5px;
+  }
+
+  .brush-size-control {
+    gap: 0.1rem;
+    margin-top: 0.1rem;
+    font-size: 0.52rem;
+  }
+
+  .brush-size-track {
+    width: 0.9rem;
+    height: 2.25rem;
+  }
+
+  .camera-topbar {
+    right: 2.8rem;
+  }
+
+  .camera-action {
+    font-size: 0.62rem;
+    padding-right: 0.42rem;
+    padding-left: 0.42rem;
+  }
+
+  .maximize-camera {
+    width: 1.65rem;
+    min-width: 1.65rem;
+    padding: 0.25rem;
+  }
+
+  .camera-toggle {
+    min-width: 3.1rem;
+  }
+
+  .operation-status {
+    right: 2.8rem;
+    left: 3.8rem;
+    font-size: 0.52rem;
+  }
+
+  .camera-error {
+    right: 2.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
